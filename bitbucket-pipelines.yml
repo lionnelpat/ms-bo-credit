@@ -1,0 +1,55 @@
+# ==============================================================
+# bitbucket-pipelines.yml — ms-bo-credit
+# CBAO Groupe — DigiCred
+# --------------------------------------------------------------
+#   feature/*  → tests + build (validation rapide)
+#   develop    → tests + build + package (JAR + image Docker)
+# ==============================================================
+
+image: maven:3.9-eclipse-temurin-21
+
+definitions:
+  caches:
+    maven: ~/.m2
+
+  steps:
+    # ── Tests unitaires + d'intégration ────────────────────────
+    - step: &tests
+        name: Tests
+        caches: [maven]
+        script:
+          - mvn clean test -B
+        artifacts:
+          - target/surefire-reports/**
+
+    # ── Build (compilation + packaging du JAR, sans re-tester) ──
+    - step: &build
+        name: Build
+        caches: [maven]
+        script:
+          - mvn clean package -DskipTests -B
+        artifacts:
+          - target/*.jar
+
+    # ── Package Docker (image taguée) ──────────────────────────
+    - step: &package-docker
+        name: Package Docker Image
+        services: [docker]
+        caches: [maven]
+        script:
+          - docker build -t ms-bo-credit:develop-${BITBUCKET_BUILD_NUMBER} .
+          # Image conservée localement pour l'instant.
+          # Phase 2 : push vers le registry CBAO.
+
+pipelines:
+  branches:
+    # ── Branches de fonctionnalité : tests + build ─────────────
+    feature/*:
+      - step: *tests
+      - step: *build
+
+    # ── develop : tests + build + package ──────────────────────
+    develop:
+      - step: *tests
+      - step: *build
+      - step: *package-docker

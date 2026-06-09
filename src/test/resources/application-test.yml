@@ -1,0 +1,43 @@
+# ==============================================================
+# Profil TEST — contexte Spring chargé en mémoire (H2)
+# Utilisé par les tests @SpringBootTest (ex: contextLoads).
+# Aucune dépendance externe : ni PostgreSQL, ni Redis, ni Consul.
+# ==============================================================
+
+spring:
+  # ── Consul désactivé ────────────────────────────────────────
+  cloud:
+    consul:
+      enabled: false
+      discovery:
+        enabled: false
+      config:
+        enabled: false
+  config:
+    import: ""
+
+  # ── Base H2 en mémoire (mode PostgreSQL) ────────────────────
+  datasource:
+    url: jdbc:h2:mem:bocredit_test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: PUBLIC
+
+  # ── Liquibase crée le schéma dans H2 ────────────────────────
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    default-schema: PUBLIC
+
+  # ── Redis : auto-config exclue (pas de serveur en test) ─────
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.data.redis.autoconfigure.RedisAutoConfiguration
+      - org.springframework.boot.data.redis.autoconfigure.RedisRepositoriesAutoConfiguration
