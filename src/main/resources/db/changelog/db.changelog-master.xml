@@ -5,10 +5,7 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
         https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
 
-    <!--
-        Les changelogs sont inclus ici dans l'ordre chronologique.
-        Exemple :
-        <include file="db/changelog/changes/001-create-demande-credit.xml"/>
-    -->
+    <include file="db/changelog/changes/001-create-ref-pays.xml"/>
+    <include file="db/changelog/changes/002-create-ref-type-credit.xml"/>
 
 </databaseChangeLog>
