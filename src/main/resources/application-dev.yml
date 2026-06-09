@@ -1,0 +1,62 @@
+spring:
+  # ===== CONSUL =====
+  # Config infra externalisée dans le KV Consul.
+  # Prérequis : Consul healthy (fourni par ms-simulateur-credit).
+  config:
+    import: "optional:consul:"
+  cloud:
+    consul:
+      enabled: true
+      host: ${CONSUL_HOST:consul}
+      port: ${CONSUL_PORT:8500}
+      discovery:
+        enabled: true
+        instance-id: ${spring.application.name}:${server.port:8082}
+        health-check-path: /actuator/health
+        health-check-interval: 15s
+        prefer-ip-address: true
+      config:
+        enabled: true
+        format: YAML
+        prefix: config
+        default-context: ms-bo-credit
+        data-key: data
+        profile-separator: ","
+        fail-fast: false
+        watch:
+          enabled: true
+          delay: 1000
+
+  # ===== DATASOURCE (fallback Docker dev) =====
+  # Utilisé si Consul ne charge pas la datasource (timing, clé absente).
+  # En production, Consul surcharge ces valeurs via le KV.
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:postgres-bo}:${DB_PORT:5432}/${DB_NAME:digicred_bo}
+    username: ${DB_USER:digicred}
+    password: ${DB_PASSWORD:digicred_secret}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 20000
+      maximum-pool-size: 10
+      minimum-idle: 2
+      pool-name: BoCreditHikariPool
+
+  # ===== REDIS (fallback Docker dev) =====
+  data:
+    redis:
+      host: ${REDIS_HOST:digicred-redis}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:digicred_redis_secret}
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 4
+          min-idle: 1
+
+# ===== LOGGING =====
+logging:
+  level:
+    bank.cbao: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: INFO

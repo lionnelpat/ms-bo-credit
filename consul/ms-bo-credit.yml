@@ -1,0 +1,22 @@
+# ==============================================================
+# Configuration commune — tous profils
+# Clé Consul : config/ms-bo-credit/data
+# Modifiable à chaud sans redéploiement via l'UI Consul.
+# ==============================================================
+
+# ── CORS — Origines autorisées ───────────────────────────────
+cors:
+  allowed-origins:
+    - http://localhost:4200
+    - https://localhost:4200
+
+# ── Appel vers ms-simulateur-credit ──────────────────────────
+middleware:
+  base-url-simulateur: http://ms-simulateur-credit:8081
+  simulateur:
+    api-path: /api/v1
+
+# ── Format de log (commun à tous les environnements) ─────────
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
