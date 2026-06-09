@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <changeSet id="002-create-ref-type-credit" author="system">
+        <createTable tableName="ref_type_credit">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="code" type="VARCHAR(50)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uq_tc_code"/>
+            </column>
+            <column name="code_pays" type="VARCHAR(3)">
+                <constraints nullable="false"
+                             foreignKeyName="fk_tc_pays"
+                             references="ref_pays(code_pays)"/>
+            </column>
+            <column name="libelle" type="VARCHAR(150)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="VARCHAR(500)"/>
+            <column name="actif" type="BOOLEAN" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="montant_min" type="DECIMAL(15,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="montant_max" type="DECIMAL(15,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="duree_min_mois" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="duree_max_mois" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="taux_nominal_min" type="DECIMAL(6,3)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="taux_nominal_max" type="DECIMAL(6,3)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="taux_nominal_defaut" type="DECIMAL(6,3)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="coefficient_taxe" type="DECIMAL(6,3)">
+                <constraints nullable="false"/>
+            </column>
+            <!-- Audit -->
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="updated_by" type="VARCHAR(100)"/>
+            <column name="deleted_at" type="TIMESTAMP"/>
+            <column name="deleted_by" type="VARCHAR(100)"/>
+        </createTable>
+
+        <createIndex indexName="idx_tc_pays_actif" tableName="ref_type_credit">
+            <column name="code_pays"/>
+            <column name="actif"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,38 @@
+spring:
+  config:
+    import: "consul:"
+  cloud:
+    consul:
+      enabled: true
+      host: ${CONSUL_HOST:consul}
+      port: ${CONSUL_PORT:8500}
+      discovery:
+        enabled: true
+        instance-id: ${spring.application.name}:${server.port:8082}
+        health-check-path: /actuator/health
+        health-check-interval: 15s
+        prefer-ip-address: true
+      config:
+        enabled: true
+        format: YAML
+        prefix: config
+        default-context: ms-bo-credit
+        data-key: data
+        profile-separator: ","
+        watch:
+          enabled: true
+          delay: 5000
+
+# ===== SERVEUR =====
+server:
+  port: ${SERVER_PORT:8082}
+
+# ===== ACTUATOR =====
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always

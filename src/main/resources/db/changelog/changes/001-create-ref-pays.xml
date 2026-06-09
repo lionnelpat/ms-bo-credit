@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <changeSet id="001-create-ref-pays" author="system">
+        <createTable tableName="ref_pays">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="code_pays" type="VARCHAR(3)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uq_pays_code"/>
+            </column>
+            <column name="libelle" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="devise" type="VARCHAR(10)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="taux_tva" type="DECIMAL(5,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="taux_usure_max" type="DECIMAL(5,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="actif" type="BOOLEAN" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+            <!-- Audit -->
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="updated_by" type="VARCHAR(100)"/>
+            <column name="deleted_at" type="TIMESTAMP"/>
+            <column name="deleted_by" type="VARCHAR(100)"/>
+        </createTable>
+
+        <createIndex indexName="idx_pays_actif" tableName="ref_pays">
+            <column name="actif"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

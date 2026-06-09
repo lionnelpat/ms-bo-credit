@@ -1,0 +1,86 @@
+services:
+
+  # ============================================================
+  # PostgreSQL 16 — Base dédiée ms-bo-credit
+  # Accès hôte : localhost:5433
+  # Accès réseau interne : postgres-bo:5432
+  # ============================================================
+  postgres-bo:
+    image: postgres:16-alpine
+    container_name: digicred-postgres-bo
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: digicred_bo
+      POSTGRES_USER: digicred
+      POSTGRES_PASSWORD: digicred_secret
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_bo_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U digicred -d digicred_bo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - digicred-network
+
+  # ============================================================
+  # ms-bo-credit — Microservice Spring Boot
+  # Accès : http://localhost:8082
+  # Actuator : http://localhost:8082/actuator/health
+  #
+  # Services partagés depuis ms-simulateur-credit (réseau externe) :
+  #   - Redis        : digicred-redis:6379
+  #   - Consul       : digicred-consul:8500
+  #   - Adminer      : http://localhost:8090
+  # ============================================================
+  ms-bo-credit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: digicred-bo-credit
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      DB_HOST: postgres-bo
+      DB_PORT: 5432
+      DB_NAME: digicred_bo
+      DB_USER: digicred
+      DB_PASSWORD: digicred_secret
+      REDIS_HOST: digicred-redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: digicred_redis_secret
+      CONSUL_HOST: digicred-consul
+      CONSUL_PORT: 8500
+      JAVA_OPTS: "-Xms256m -Xmx512m"
+    depends_on:
+      postgres-bo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8082/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+    networks:
+      - digicred-network
+
+# ============================================================
+# Volume persistant — base PostgreSQL de ms-bo-credit
+# ============================================================
+volumes:
+  postgres_bo_data:
+    driver: local
+
+# ============================================================
+# Réseau partagé — déclaré externe car créé par ms-simulateur-credit.
+# Démarrer ms-simulateur-credit en premier pour initialiser le réseau.
+# ============================================================
+networks:
+  digicred-network:
+    external: true
+    name: digicred-network

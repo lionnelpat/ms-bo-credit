@@ -1,3 +1,79 @@
 spring:
   application:
     name: ms-bo-credit
+
+  # ===== JPA =====
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_schema: public
+
+  # ===== LIQUIBASE =====
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: true
+    default-schema: public
+
+  # ===== CONSUL =====
+  # La datasource, Redis, la sécurité et la config métier sont externalisées
+  # dans le KV Consul selon le profil actif :
+  #   config/ms-bo-credit/data          → config commune
+  #   config/ms-bo-credit,dev/data       → config dev  (DB, Redis, logging)
+  #   config/ms-bo-credit,staging/data   → config staging
+  #   config/ms-bo-credit,prod/data      → config prod
+  # UI : http://localhost:8500/ui/dc1/kv
+  config:
+    import: "optional:consul:"
+  cloud:
+    consul:
+      enabled: false
+      host: ${CONSUL_HOST:localhost}
+      port: ${CONSUL_PORT:8500}
+      discovery:
+        enabled: false
+        instance-id: ${spring.application.name}:${server.port:8082}
+        health-check-path: /actuator/health
+        health-check-interval: 15s
+        prefer-ip-address: true
+      config:
+        enabled: false
+        format: YAML
+        prefix: config
+        default-context: ms-bo-credit
+        data-key: data
+        profile-separator: ","
+        watch:
+          enabled: false
+
+# ===== MIDDLEWARE — ms-simulateur-credit =====
+middleware:
+  base-url-simulateur: http://ms-simulateur-credit:8081
+  simulateur:
+    api-path: /api/v1
+
+# ===== CORS =====
+cors:
+  allowed-origins:
+    - http://localhost:4200
+    - https://localhost:4200
+
+# ===== SERVEUR =====
+server:
+  port: 8082
+  servlet:
+    context-path: /
+
+# ===== ACTUATOR =====
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
