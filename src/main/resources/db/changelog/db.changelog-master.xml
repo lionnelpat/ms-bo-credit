@@ -7,5 +7,6 @@
 
     <include file="db/changelog/changes/001-create-ref-pays.xml"/>
     <include file="db/changelog/changes/002-create-ref-type-credit.xml"/>
+    <include file="db/changelog/changes/003-alter-ref-type-credit-nullable.xml"/>
 
 </databaseChangeLog>

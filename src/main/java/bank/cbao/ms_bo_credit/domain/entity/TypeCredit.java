@@ -58,10 +58,10 @@ public class TypeCredit extends AuditEntity {
     @Column(name = "taux_nominal_max", nullable = false, precision = 6, scale = 3)
     private BigDecimal tauxNominalMax;
 
-    @Column(name = "taux_nominal_defaut", nullable = false, precision = 6, scale = 3)
+    @Column(name = "taux_nominal_defaut",precision = 6, scale = 3)
     private BigDecimal tauxNominalDefaut;
 
-    @Column(name = "coefficient_taxe", nullable = false, precision = 6, scale = 3)
+    @Column(name = "coefficient_taxe", precision = 6, scale = 3)
     private BigDecimal coefficientTaxe;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

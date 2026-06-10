@@ -44,10 +44,8 @@ public record TypeCreditRequestDTO(
         @NotNull(message = "Le taux nominal maximum est obligatoire")
         BigDecimal tauxNominalMax,
 
-        @NotNull(message = "Le taux nominal par défaut est obligatoire")
         BigDecimal tauxNominalDefaut,
 
-        @NotNull(message = "Le coefficient de taxe est obligatoire")
         @DecimalMin(value = "1.0", inclusive = true, message = "Le coefficient de taxe doit être au moins 1")
         BigDecimal coefficientTaxe
 ) {}
