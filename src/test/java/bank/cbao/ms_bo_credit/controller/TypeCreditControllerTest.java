@@ -69,6 +69,29 @@ class TypeCreditControllerTest {
     }
 
     @Test
+    @DisplayName("POST /api/v1/types-credit — 201 sans tauxNominalDefaut ni coefficientTaxe")
+    void creer_201_champsOptionnelsAbsents() throws Exception {
+        UUID id = UUID.randomUUID();
+        String body = """
+                {
+                  "code": "CRED_TEST_SN", "codePays": "SN", "libelle": "Crédit Test",
+                  "montantMin": 100000, "montantMax": 50000000,
+                  "dureeMinMois": 6, "dureeMaxMois": 84,
+                  "tauxNominalMin": 6.5, "tauxNominalMax": 10.0
+                }
+                """;
+        when(typeCreditService.creer(any())).thenReturn(response(id));
+
+        mockMvc.perform(post("/api/v1/types-credit")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(body))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.success").value(true));
+
+        verify(typeCreditService).creer(any());
+    }
+
+    @Test
     @DisplayName("POST /api/v1/types-credit — 400 si champs obligatoires manquants")
     void creer_400_validation() throws Exception {
         String invalide = "{\"code\":\"X\"}";

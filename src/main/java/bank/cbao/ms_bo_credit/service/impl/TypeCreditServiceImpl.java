@@ -105,8 +105,10 @@ public class TypeCreditServiceImpl implements TypeCreditService {
         if (dto.tauxNominalMin().compareTo(dto.tauxNominalMax()) >= 0) {
             throw new IllegalArgumentException("Le taux nominal minimum doit être inférieur au taux maximum");
         }
-        if (dto.tauxNominalDefaut().compareTo(dto.tauxNominalMin()) < 0
-                || dto.tauxNominalDefaut().compareTo(dto.tauxNominalMax()) > 0) {
+        // tauxNominalDefaut est optionnel : on ne valide les bornes que s'il est fourni
+        if (dto.tauxNominalDefaut() != null
+                && (dto.tauxNominalDefaut().compareTo(dto.tauxNominalMin()) < 0
+                    || dto.tauxNominalDefaut().compareTo(dto.tauxNominalMax()) > 0)) {
             throw new IllegalArgumentException("Le taux nominal par défaut doit être compris entre le min et le max");
         }
     }

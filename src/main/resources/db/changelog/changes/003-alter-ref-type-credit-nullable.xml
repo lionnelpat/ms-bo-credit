@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <!--
+        Rend tauxNominalDefaut et coefficientTaxe optionnels.
+        Aligné sur le retrait de @NotNull / nullable=false côté entité.
+    -->
+    <changeSet id="003-tx-defaut-coef-nullable" author="system">
+        <dropNotNullConstraint tableName="ref_type_credit"
+                               columnName="taux_nominal_defaut"
+                               columnDataType="DECIMAL(6,3)"/>
+        <dropNotNullConstraint tableName="ref_type_credit"
+                               columnName="coefficient_taxe"
+                               columnDataType="DECIMAL(6,3)"/>
+    </changeSet>
+
+</databaseChangeLog>

@@ -92,6 +92,24 @@ class TypeCreditServiceImplTest {
     }
 
     @Test
+    @DisplayName("creer — succès sans tauxNominalDefaut ni coefficientTaxe (champs optionnels)")
+    void creer_sansTauxDefautNiCoefficient() {
+        TypeCreditRequestDTO dto = new TypeCreditRequestDTO("CRED_CONSO_SN", "SN", "Crédit Conso", null, true,
+                new BigDecimal("100000"), new BigDecimal("50000000"), 6, 84,
+                new BigDecimal("6.5"), new BigDecimal("10.0"), null, null);
+        when(typeCreditRepository.existsByCode("CRED_CONSO_SN")).thenReturn(false);
+        when(paysRepository.findByCodePays("SN")).thenReturn(Optional.of(pays));
+        when(typeCreditMapper.toEntity(dto, pays)).thenReturn(typeCredit);
+        when(typeCreditRepository.save(typeCredit)).thenReturn(typeCredit);
+        when(typeCreditMapper.toDto(typeCredit)).thenReturn(responseDTO);
+
+        TypeCreditResponseDTO result = typeCreditService.creer(dto);
+
+        assertThat(result).isNotNull();
+        verify(typeCreditRepository).save(typeCredit);
+    }
+
+    @Test
     @DisplayName("creer — échec si le code existe déjà")
     void creer_codeExistant() {
         when(typeCreditRepository.existsByCode("CRED_CONSO_SN")).thenReturn(true);
