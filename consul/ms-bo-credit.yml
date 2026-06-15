@@ -16,6 +16,14 @@ middleware:
   simulateur:
     api-path: /api/v1
 
+# ── Core banking Amplitude ───────────────────────────────────
+# stub-enabled=true : utilise le stub local (données de test).
+# Passer à false + renseigner base-url quand l'endpoint réel est disponible.
+amplitude:
+  stub-enabled: true
+  base-url: http://amplitude-core:8080
+  credits-path: /api/v1/credits
+
 # ── Format de log (commun à tous les environnements) ─────────
 logging:
   pattern:

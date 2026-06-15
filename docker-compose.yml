@@ -26,6 +26,9 @@ services:
     networks:
       - digicred-network
 
+
+
+
   # ============================================================
   # ms-bo-credit — Microservice Spring Boot
   # Accès : http://localhost:8082

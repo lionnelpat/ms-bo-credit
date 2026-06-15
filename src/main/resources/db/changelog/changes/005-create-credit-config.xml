@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <!--
+        Table 'credit_config' = paramétrage métier d'un crédit du catalogue.
+        Référence un 'credit' (1:1) et porte statut, taux, durées, montants,
+        pays et type de crédit.
+    -->
+    <changeSet id="005-create-credit-config" author="system">
+        <createTable tableName="credit_config">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="credit_id" type="UUID">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uq_credit_config_credit"/>
+            </column>
+
+            <!-- Paramétrage -->
+            <column name="description" type="VARCHAR(500)"/>
+            <column name="statut" type="VARCHAR(20)" defaultValue="BROUILLON">
+                <constraints nullable="false"/>
+            </column>
+            <column name="methode_calcul" type="VARCHAR(30)"/>
+            <column name="montant_min" type="DECIMAL(15,2)"/>
+            <column name="montant_max" type="DECIMAL(15,2)"/>
+            <column name="taux_min" type="DECIMAL(6,3)"/>
+            <column name="taux_max" type="DECIMAL(6,3)"/>
+            <column name="duree_min" type="INTEGER"/>
+            <column name="duree_max" type="INTEGER"/>
+            <column name="taux_standard" type="DECIMAL(6,3)"/>
+
+            <!-- Relations -->
+            <column name="code_pays" type="VARCHAR(3)"/>
+            <column name="type_credit_id" type="UUID"/>
+
+            <!-- Audit -->
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="updated_by" type="VARCHAR(100)"/>
+            <column name="deleted_at" type="TIMESTAMP"/>
+            <column name="deleted_by" type="VARCHAR(100)"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="credit_config" baseColumnNames="credit_id"
+                referencedTableName="credit" referencedColumnNames="id"
+                constraintName="fk_credit_config_credit"/>
+        <addForeignKeyConstraint
+                baseTableName="credit_config" baseColumnNames="code_pays"
+                referencedTableName="ref_pays" referencedColumnNames="code_pays"
+                constraintName="fk_credit_config_pays"/>
+        <addForeignKeyConstraint
+                baseTableName="credit_config" baseColumnNames="type_credit_id"
+                referencedTableName="ref_type_credit" referencedColumnNames="id"
+                constraintName="fk_credit_config_type"/>
+
+        <createIndex indexName="idx_cc_pays_statut" tableName="credit_config">
+            <column name="code_pays"/>
+            <column name="statut"/>
+        </createIndex>
+        <createIndex indexName="idx_cc_type" tableName="credit_config">
+            <column name="type_credit_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>
