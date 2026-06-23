@@ -10,11 +10,30 @@ cors:
     - http://localhost:4200
     - https://localhost:4200
 
-# ── Appel vers ms-simulateur-credit ──────────────────────────
-middleware:
-  base-url-simulateur: http://ms-simulateur-credit:8081
-  simulateur:
-    api-path: /api/v1
+# ── Appel vers ms-simulateur-credit (back-office / dashboard) ─
+simulateur:
+  base-url: http://ms-simulateur-credit:8081
+  backoffice-path: /api/v1/backoffice
+
+# ── Core banking Amplitude ───────────────────────────────────
+# stub-enabled=true : utilise le stub local (données de test).
+# Passer à false + renseigner base-url quand l'endpoint réel est disponible.
+amplitude:
+  stub-enabled: true
+  base-url: http://amplitude-core:8080
+  credits-path: /api/v1/credits
+  clients-path: /api/v1/clients/{indice}
+
+# ── Notifications back-office ─────────────────────────────────
+# email-enabled=false : seule la notification interne est créée.
+# Passer à true + renseigner responsable-plateforme-email + mail-base-url
+# pour activer l'envoi d'email via ms-notification.
+notification:
+  responsable-plateforme-role: RESPONSABLE_PLATEFORME
+  email-enabled: false
+  responsable-plateforme-email: ""
+  mail-base-url: http://ms-notification:8082
+  mail-api-path: /api/v1/notifications/email
 
 # ── Format de log (commun à tous les environnements) ─────────
 logging:

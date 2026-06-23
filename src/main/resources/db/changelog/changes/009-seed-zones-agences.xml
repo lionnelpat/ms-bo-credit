@@ -1,0 +1,1235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <!-- Seed généré depuis agencies-by-business-group.md (36 zones, 88 agences) -->
+    <changeSet id="009-seed-zones" author="system">
+        <insert tableName="zone">
+            <column name="id" value="ea6d146e-179a-54e9-ba1e-55870e14757c"/>
+            <column name="libelle" value="COLOBANE"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="e9cc1fbf-0f77-5720-bf81-c194ec3bf2fb"/>
+            <column name="libelle" value="MEDINA"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="ab60a44a-ddd6-5fe0-a4f0-bc5b514e9dc8"/>
+            <column name="libelle" value="PLATEAU"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="648c45e8-a99d-52fa-a5a8-f9b56dc04145"/>
+            <column name="libelle" value="ZONE INDUSTRIELLE"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="6eca53b2-c59f-59c2-a396-1ad6b1679b09"/>
+            <column name="libelle" value="CAMBERENE"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="efd9109d-068e-5bd1-8ee1-19380d4f5f05"/>
+            <column name="libelle" value="GRAND MEDINE"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="f0cc6f71-e21b-5a4e-a5ab-bec5c098cdb0"/>
+            <column name="libelle" value="GUEDIAWAYE"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="11735b4d-8707-5636-b6cf-bc395dca7b10"/>
+            <column name="libelle" value="KEUR MASSAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="4eef44aa-12f7-52dd-8da7-9f6a0bf3f1ca"/>
+            <column name="libelle" value="PARCELLES ASSAINIES"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="7163e290-9ec5-5f34-8533-9ac5dacb98a6"/>
+            <column name="libelle" value="PIKINE"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="3bbcee36-f029-5263-bdbe-d3ea4d0bff73"/>
+            <column name="libelle" value="RUFISQUE"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="0d021d44-c98b-543f-815c-0cc4f7afa440"/>
+            <column name="libelle" value="CASTOR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="fc58abdd-f15e-5205-9eb1-6a464d600996"/>
+            <column name="libelle" value="FANN"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="ed4f1137-456b-5dc8-856a-aa95d57abedd"/>
+            <column name="libelle" value="FOIRE"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="848715f9-0b6b-5386-87cc-7e29830f2f69"/>
+            <column name="libelle" value="HLM"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="0cbf73ce-aab1-559b-998a-45d935ad03de"/>
+            <column name="libelle" value="KEUR GORGUI"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="1cefa969-1e5f-5654-9af5-86e198df9e1c"/>
+            <column name="libelle" value="LIBERTE 3"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="dd92ba57-15c9-5cab-bc90-c21974ac9e3c"/>
+            <column name="libelle" value="MARISTE"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="03038e1a-996e-5dd2-86b2-4cc1f3f30868"/>
+            <column name="libelle" value="NGOR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="966f841c-7a9a-5fd0-9536-ed3ab11106ab"/>
+            <column name="libelle" value="POINT E"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="d109c1e0-cbe7-55ae-b795-4d1589555a0d"/>
+            <column name="libelle" value="SACRE CŒUR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="6e216fae-0e93-516f-be19-0b1faf9cc48d"/>
+            <column name="libelle" value="VDN"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="39fdfd02-b5ae-558c-bc3d-36d8ee91ea2a"/>
+            <column name="libelle" value="YOFF"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="ae950616-771f-514f-9e57-819f17cd3a20"/>
+            <column name="libelle" value="KAOLACK"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="60d3b1c3-dc56-5b67-91d5-c4463087b4d8"/>
+            <column name="libelle" value="DIOURBEL"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="fd1aacfe-3871-5d4d-96ae-c22a9ab81224"/>
+            <column name="libelle" value="FATICK"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="e70c08af-594c-5e02-9e09-0db5b2a7a1c8"/>
+            <column name="libelle" value="ZIGUINCHOR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="43f54166-e245-5c54-9f68-72d590e594c5"/>
+            <column name="libelle" value="KEDOUGOU"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="1cbec643-a48e-5457-bcb6-eed7af567441"/>
+            <column name="libelle" value="KOLDA"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="921328dd-f64b-5190-8496-d65345df8ba3"/>
+            <column name="libelle" value="TAMBA"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="3ad6e8e2-94f0-54c6-9d13-cb52a6e1164e"/>
+            <column name="libelle" value="THIES"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="7d2a3fba-cc49-5042-8f9b-fc845cce9043"/>
+            <column name="libelle" value="LOUGA"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="015ac9a3-b968-5fa2-b7ed-3a2b32644745"/>
+            <column name="libelle" value="OUROSSOGUI"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="869f355f-7160-5f3c-8588-e3eeb5d96a99"/>
+            <column name="libelle" value="MATAM"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="31abea46-4f3b-53c6-a398-92ae3e7290be"/>
+            <column name="libelle" value="SAINT LOUS"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="zone">
+            <column name="id" value="a9aa362b-12cc-50fb-9f19-1c3e165de5d6"/>
+            <column name="libelle" value="ALMADIES"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="009-seed-agences" author="system">
+        <insert tableName="agence">
+            <column name="id" value="09daeef1-ce2f-5b2a-81b7-90ee65d3268c"/>
+            <column name="code" value="01283"/>
+            <column name="code_secondaire" value="01283"/>
+            <column name="nom" value="CBAO COLOBANE"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="ea6d146e-179a-54e9-ba1e-55870e14757c"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="395dfb95-826e-5ef3-8e0a-910079da1d6c"/>
+            <column name="code" value="01217"/>
+            <column name="code_secondaire" value="01217"/>
+            <column name="nom" value="CBAO SOUMBEDIOUNE"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="e9cc1fbf-0f77-5720-bf81-c194ec3bf2fb"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="6ff735cc-c5fb-536f-8e20-afd084775310"/>
+            <column name="code" value="01228"/>
+            <column name="code_secondaire" value="01228"/>
+            <column name="nom" value="CBAO MEDINA"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="e9cc1fbf-0f77-5720-bf81-c194ec3bf2fb"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="2bcc28c6-6efb-5626-919e-09ed5f096cd8"/>
+            <column name="code" value="01201"/>
+            <column name="code_secondaire" value="1201B"/>
+            <column name="nom" value="AGENCE VIP SIEGE"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="ab60a44a-ddd6-5fe0-a4f0-bc5b514e9dc8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="65cc839a-0e80-57a9-86dd-e44ae6e554cb"/>
+            <column name="code" value="01208"/>
+            <column name="code_secondaire" value="01208"/>
+            <column name="nom" value="CBAO BLAISE DIAGNE"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="ab60a44a-ddd6-5fe0-a4f0-bc5b514e9dc8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="e06b279a-a57d-5238-8f4a-fa32f104e4b2"/>
+            <column name="code" value="01304"/>
+            <column name="code_secondaire" value="01304"/>
+            <column name="nom" value="CBAO JEAN JAURES"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="ab60a44a-ddd6-5fe0-a4f0-bc5b514e9dc8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="bc089ef4-9789-5c01-8f35-036b4d2b3752"/>
+            <column name="code" value="01203"/>
+            <column name="code_secondaire" value="01203"/>
+            <column name="nom" value="AGENCE KERMEL"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="ab60a44a-ddd6-5fe0-a4f0-bc5b514e9dc8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="d506a2fc-20af-5c24-82e4-1d8d5c2a243e"/>
+            <column name="code" value="01201"/>
+            <column name="code_secondaire" value="1201C"/>
+            <column name="nom" value="CBAO POMPIDOU"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="ab60a44a-ddd6-5fe0-a4f0-bc5b514e9dc8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="5fb0bef0-0148-58b1-b180-b78b0c06ed46"/>
+            <column name="code" value="01306"/>
+            <column name="code_secondaire" value="01306"/>
+            <column name="nom" value="CBAO POMPIER"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="ab60a44a-ddd6-5fe0-a4f0-bc5b514e9dc8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="c41f180d-0c54-5db7-b658-2bbed749bd4c"/>
+            <column name="code" value="01301"/>
+            <column name="code_secondaire" value="01301"/>
+            <column name="nom" value="CBAO PEYTAVIN"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="ab60a44a-ddd6-5fe0-a4f0-bc5b514e9dc8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="c6bacd47-3cc1-5184-92ab-49df8ec4daf9"/>
+            <column name="code" value="01305"/>
+            <column name="code_secondaire" value="01305"/>
+            <column name="nom" value="CBAO LAMINE GUEYE"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="ab60a44a-ddd6-5fe0-a4f0-bc5b514e9dc8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="d3f26d68-b85b-53f0-a84a-c993046b14e1"/>
+            <column name="code" value="01241"/>
+            <column name="code_secondaire" value="01241"/>
+            <column name="nom" value="CBAO DAARAY JAMBAAR YI"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="ab60a44a-ddd6-5fe0-a4f0-bc5b514e9dc8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="f2fe3166-d4b4-5d58-ae8b-e4e5eb24e976"/>
+            <column name="code" value="01307"/>
+            <column name="code_secondaire" value="01307"/>
+            <column name="nom" value="CBAO ZONE INDUSTRIELLE 2"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="648c45e8-a99d-52fa-a5a8-f9b56dc04145"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="6df43a90-5803-53f8-8914-5c3e5e145948"/>
+            <column name="code" value="01273"/>
+            <column name="code_secondaire" value="01273"/>
+            <column name="nom" value="CBAO CAMBERENE"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="6eca53b2-c59f-59c2-a396-1ad6b1679b09"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="b1fae0a1-5cff-588d-ae79-c6fedbfce1a4"/>
+            <column name="code" value="01285"/>
+            <column name="code_secondaire" value="01285"/>
+            <column name="nom" value="CBAO GRAND MEDINE"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="efd9109d-068e-5bd1-8ee1-19380d4f5f05"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="4ab7a51a-993c-5fb9-98a3-f809dc56a21a"/>
+            <column name="code" value="01271"/>
+            <column name="code_secondaire" value="01271"/>
+            <column name="nom" value="CBAO GUEDIAWAYE"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="f0cc6f71-e21b-5a4e-a5ab-bec5c098cdb0"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="88fa86a7-8aa1-5a4d-b8b5-32e54a2711c0"/>
+            <column name="code" value="01281"/>
+            <column name="code_secondaire" value="01281"/>
+            <column name="nom" value="CBAO BENE BARAQUE"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="11735b4d-8707-5636-b6cf-bc395dca7b10"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="1a506fdf-5bd1-5914-ad30-2f16ea1c1e04"/>
+            <column name="code" value="01237"/>
+            <column name="code_secondaire" value="01237"/>
+            <column name="nom" value="CBAO KEUR MASSAR"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="11735b4d-8707-5636-b6cf-bc395dca7b10"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="f92a28fd-83c0-59a8-acae-418661af482a"/>
+            <column name="code" value="01209"/>
+            <column name="code_secondaire" value="01209"/>
+            <column name="nom" value="CBAO PARCELLES ASSAINIES"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="4eef44aa-12f7-52dd-8da7-9f6a0bf3f1ca"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="1108be07-b1a3-5e75-afd3-811e3e453713"/>
+            <column name="code" value="01316"/>
+            <column name="code_secondaire" value="01316"/>
+            <column name="nom" value="CBAO THIAROYE"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="7163e290-9ec5-5f34-8533-9ac5dacb98a6"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="a39286df-7b89-580a-b6ca-c7a9334a85c9"/>
+            <column name="code" value="01314"/>
+            <column name="code_secondaire" value="01314"/>
+            <column name="nom" value="CBAO PIKINE 2"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="7163e290-9ec5-5f34-8533-9ac5dacb98a6"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="a12d6426-7117-54cf-9993-9ce245cea7fe"/>
+            <column name="code" value="01215"/>
+            <column name="code_secondaire" value="01215"/>
+            <column name="nom" value="CBAO PIKINE"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="7163e290-9ec5-5f34-8533-9ac5dacb98a6"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="f48a2006-f510-5dab-a492-0e8f78429108"/>
+            <column name="code" value="01227"/>
+            <column name="code_secondaire" value="01227"/>
+            <column name="nom" value="CBAO RUFISQUE"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="3bbcee36-f029-5263-bdbe-d3ea4d0bff73"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="58c23210-74dd-54c6-b2f5-8ae20e5d7a31"/>
+            <column name="code" value="01239"/>
+            <column name="code_secondaire" value="01239"/>
+            <column name="nom" value="CBAO RUFISQUE OUEST"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="3bbcee36-f029-5263-bdbe-d3ea4d0bff73"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="639a666b-aa53-5121-bddd-017ebdef0fc6"/>
+            <column name="code" value="01311"/>
+            <column name="code_secondaire" value="01311"/>
+            <column name="nom" value="CBAO CASTORS 2"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="0d021d44-c98b-543f-815c-0cc4f7afa440"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="3d779c89-7d04-5c3a-a394-aa5e29e21580"/>
+            <column name="code" value="01289"/>
+            <column name="code_secondaire" value="01289"/>
+            <column name="nom" value="CBAO CASTORS"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="0d021d44-c98b-543f-815c-0cc4f7afa440"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="99080c77-d2ef-52dc-a515-d0cdfefd7394"/>
+            <column name="code" value="01310"/>
+            <column name="code_secondaire" value="01310"/>
+            <column name="nom" value="CBAO CHEIKH ANTA DIOP"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="fc58abdd-f15e-5205-9eb1-6a464d600996"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="f5efd366-21d8-5109-8274-977d9696807d"/>
+            <column name="code" value="01211"/>
+            <column name="code_secondaire" value="01211"/>
+            <column name="nom" value="CBAO PORTE FOIRE"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="ed4f1137-456b-5dc8-856a-aa95d57abedd"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="a39b8b86-e1e1-5e80-9f92-0f8982b67151"/>
+            <column name="code" value="01312"/>
+            <column name="code_secondaire" value="01312"/>
+            <column name="nom" value="CBAO HLM"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="848715f9-0b6b-5386-87cc-7e29830f2f69"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="9d818549-d566-58b5-9521-2ac2c4eb2407"/>
+            <column name="code" value="01242"/>
+            <column name="code_secondaire" value="01242"/>
+            <column name="nom" value="CBAO KEUR GORGUI"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="0cbf73ce-aab1-559b-998a-45d935ad03de"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="525f61b5-3ca7-53ca-bd77-1d16ca2d9ebd"/>
+            <column name="code" value="01272"/>
+            <column name="code_secondaire" value="01272"/>
+            <column name="nom" value="CBAO LIBERTE 3"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="1cefa969-1e5f-5654-9af5-86e198df9e1c"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="783cda56-9b4a-5878-a4e4-c4a66e9aef7c"/>
+            <column name="code" value="01284"/>
+            <column name="code_secondaire" value="01284"/>
+            <column name="nom" value="CBAO HANN MARISTE"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="dd92ba57-15c9-5cab-bc90-c21974ac9e3c"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="0cffb6da-4b13-5b63-bd7c-b8a6db3a0fdb"/>
+            <column name="code" value="01270"/>
+            <column name="code_secondaire" value="01270"/>
+            <column name="nom" value="CBAO NGOR"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="03038e1a-996e-5dd2-86b2-4cc1f3f30868"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="b8cd7aa7-44d6-53c4-9dd2-ed54d0be9fe4"/>
+            <column name="code" value="01248"/>
+            <column name="code_secondaire" value="01248"/>
+            <column name="nom" value="AGENCE BIRAGO DIOP"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="966f841c-7a9a-5fd0-9536-ed3ab11106ab"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="2c2965cc-6021-50dc-abb0-b20a5d86ff29"/>
+            <column name="code" value="01309"/>
+            <column name="code_secondaire" value="01309"/>
+            <column name="nom" value="CBAO POINT E"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="966f841c-7a9a-5fd0-9536-ed3ab11106ab"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="4439e400-efc4-5b9a-b750-df6e17eeae82"/>
+            <column name="code" value="01232"/>
+            <column name="code_secondaire" value="01232"/>
+            <column name="nom" value="CBAO SACRE COEUR VDN"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="d109c1e0-cbe7-55ae-b795-4d1589555a0d"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="4a7b887c-c593-5af7-ba3c-d8529b80666c"/>
+            <column name="code" value="01229"/>
+            <column name="code_secondaire" value="01229"/>
+            <column name="nom" value="CBAO SIPRES"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="6e216fae-0e93-516f-be19-0b1faf9cc48d"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="d17c6db8-9557-550f-a122-cd4a58ee4a45"/>
+            <column name="code" value="01333"/>
+            <column name="code_secondaire" value="01333"/>
+            <column name="nom" value="CBAO YOFF APECSY"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="39fdfd02-b5ae-558c-bc3d-36d8ee91ea2a"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="33ba2b80-a7aa-532f-83e1-8cb48a026bea"/>
+            <column name="code" value="01313"/>
+            <column name="code_secondaire" value="01313"/>
+            <column name="nom" value="CBAO YOFF"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="39fdfd02-b5ae-558c-bc3d-36d8ee91ea2a"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="626f59e8-f8df-509e-8be6-f810f2baf617"/>
+            <column name="code" value="02214"/>
+            <column name="code_secondaire" value="02214"/>
+            <column name="nom" value="CBAO KAOLACK"/>
+            <column name="agency_group" value="KAOLACK"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="ae950616-771f-514f-9e57-819f17cd3a20"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="05109779-b6bf-59e8-9258-2e4a779ada9d"/>
+            <column name="code" value="02244"/>
+            <column name="code_secondaire" value="02244"/>
+            <column name="nom" value="CBAO KAOLACK RTE DE GOSSAS"/>
+            <column name="agency_group" value="KAOLACK"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="ae950616-771f-514f-9e57-819f17cd3a20"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="4ba3f39d-6d21-53dc-911a-974c2b9f5f8c"/>
+            <column name="code" value="11287"/>
+            <column name="code_secondaire" value="11287"/>
+            <column name="nom" value="CBAO DIOURBEL"/>
+            <column name="agency_group" value="DIOURBEL"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="60d3b1c3-dc56-5b67-91d5-c4463087b4d8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="2c47b96b-fcfc-59ac-a1a3-f2afefd7b372"/>
+            <column name="code" value="17318"/>
+            <column name="code_secondaire" value="17318"/>
+            <column name="nom" value="CBAO TOUBA DAROU MARNANE"/>
+            <column name="agency_group" value="DIOURBEL"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="60d3b1c3-dc56-5b67-91d5-c4463087b4d8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="c30299aa-cce8-54b0-aacc-52ac23198f01"/>
+            <column name="code" value="17256"/>
+            <column name="code_secondaire" value="17256"/>
+            <column name="nom" value="CBAO DAROU MOUSTY"/>
+            <column name="agency_group" value="DIOURBEL"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="60d3b1c3-dc56-5b67-91d5-c4463087b4d8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="3b880a05-60d0-5d73-b44c-1aa94f40813b"/>
+            <column name="code" value="17210"/>
+            <column name="code_secondaire" value="17210"/>
+            <column name="nom" value="CBAO TOUBA MADIYANA"/>
+            <column name="agency_group" value="DIOURBEL"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="60d3b1c3-dc56-5b67-91d5-c4463087b4d8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="feb2714f-5b19-5b2c-8f0e-adb15c3e6be4"/>
+            <column name="code" value="17216"/>
+            <column name="code_secondaire" value="17216"/>
+            <column name="nom" value="CBAO TOUBA KHAIRA"/>
+            <column name="agency_group" value="DIOURBEL"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="60d3b1c3-dc56-5b67-91d5-c4463087b4d8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="1424736d-83f8-51d8-b234-9784e61b1e98"/>
+            <column name="code" value="12249"/>
+            <column name="code_secondaire" value="12249"/>
+            <column name="nom" value="CBAO FATICK"/>
+            <column name="agency_group" value="FATICK"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="fd1aacfe-3871-5d4d-96ae-c22a9ab81224"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="098995eb-7698-5bfb-9fed-842d836eeffe"/>
+            <column name="code" value="03204"/>
+            <column name="code_secondaire" value="03204"/>
+            <column name="nom" value="CBAO ZIGUINCHOR"/>
+            <column name="agency_group" value="ZIGUINCHOR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="e70c08af-594c-5e02-9e09-0db5b2a7a1c8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="e29ee101-6d47-5d1b-baf4-4bd72ff50fd9"/>
+            <column name="code" value="03205"/>
+            <column name="code_secondaire" value="03205"/>
+            <column name="nom" value="CBAO CAP SKIRRING"/>
+            <column name="agency_group" value="ZIGUINCHOR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="e70c08af-594c-5e02-9e09-0db5b2a7a1c8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="5fc5ab10-3ddf-5c92-88e3-26d696f47570"/>
+            <column name="code" value="03238"/>
+            <column name="code_secondaire" value="03238"/>
+            <column name="nom" value="CBAO BOUCOTE"/>
+            <column name="agency_group" value="ZIGUINCHOR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="e70c08af-594c-5e02-9e09-0db5b2a7a1c8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="48b73d05-9494-5c3f-ad85-4a91e2f5c8c2"/>
+            <column name="code" value="03207"/>
+            <column name="code_secondaire" value="03207"/>
+            <column name="nom" value="CBAO BIGNONA"/>
+            <column name="agency_group" value="ZIGUINCHOR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="e70c08af-594c-5e02-9e09-0db5b2a7a1c8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="b66e2186-6085-5429-ac7a-7e4ef01da462"/>
+            <column name="code" value="33490"/>
+            <column name="code_secondaire" value="33490"/>
+            <column name="nom" value="CBAO KEDOUGOU"/>
+            <column name="agency_group" value="KEDOUGOU"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="43f54166-e245-5c54-9f68-72d590e594c5"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="68af53b1-e464-5ee8-91b2-e69b812b60fd"/>
+            <column name="code" value="06251"/>
+            <column name="code_secondaire" value="06251"/>
+            <column name="nom" value="CBAO KOLDA"/>
+            <column name="agency_group" value="KOLDA"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="1cbec643-a48e-5457-bcb6-eed7af567441"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="63f6e0f9-1d74-50ba-9411-4b121bbacc21"/>
+            <column name="code" value="21590"/>
+            <column name="code_secondaire" value="21590"/>
+            <column name="nom" value="CBAO VELINGARA"/>
+            <column name="agency_group" value="KOLDA"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="1cbec643-a48e-5457-bcb6-eed7af567441"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="184673e0-aaf8-5864-bc18-e967da9fdf8b"/>
+            <column name="code" value="05290"/>
+            <column name="code_secondaire" value="05290"/>
+            <column name="nom" value="CBAO TAMBACOUNDA 1"/>
+            <column name="agency_group" value="TAMBA"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="921328dd-f64b-5190-8496-d65345df8ba3"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="148b10ab-ae1d-56ef-9014-6943400589bc"/>
+            <column name="code" value="05390"/>
+            <column name="code_secondaire" value="05390"/>
+            <column name="nom" value="CBAO TAMBA 2"/>
+            <column name="agency_group" value="TAMBA"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="921328dd-f64b-5190-8496-d65345df8ba3"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="4b3dc737-b451-572d-8ded-a5ea06bd9eab"/>
+            <column name="code" value="04277"/>
+            <column name="code_secondaire" value="04277"/>
+            <column name="nom" value="CBAO THIES"/>
+            <column name="agency_group" value="THIES"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="3ad6e8e2-94f0-54c6-9d13-cb52a6e1164e"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="ba151feb-7bf9-5137-a762-726049c43b1a"/>
+            <column name="code" value="04213"/>
+            <column name="code_secondaire" value="04213"/>
+            <column name="nom" value="CBAO THIES CONCORDE"/>
+            <column name="agency_group" value="THIES"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="3ad6e8e2-94f0-54c6-9d13-cb52a6e1164e"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="a5496fd4-a6dc-5c04-8ebb-6715188340b9"/>
+            <column name="code" value="04277"/>
+            <column name="code_secondaire" value="4277B"/>
+            <column name="nom" value="CBAO THIES SOUSSE"/>
+            <column name="agency_group" value="THIES"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="3ad6e8e2-94f0-54c6-9d13-cb52a6e1164e"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="ff5ee11b-13e1-51d8-a612-36c3e297a04f"/>
+            <column name="code" value="09286"/>
+            <column name="code_secondaire" value="09286"/>
+            <column name="nom" value="CBAO MBOUR"/>
+            <column name="agency_group" value="THIES"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="3ad6e8e2-94f0-54c6-9d13-cb52a6e1164e"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="0a87bf45-9144-5e52-9853-78245661db8b"/>
+            <column name="code" value="09319"/>
+            <column name="code_secondaire" value="09319"/>
+            <column name="nom" value="CBAO SALY"/>
+            <column name="agency_group" value="THIES"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="3ad6e8e2-94f0-54c6-9d13-cb52a6e1164e"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="6cadd1c9-2315-5ff7-acfd-0ae3b2e997ec"/>
+            <column name="code" value="09253"/>
+            <column name="code_secondaire" value="09253"/>
+            <column name="nom" value="CBAO SOMONE"/>
+            <column name="agency_group" value="THIES"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="3ad6e8e2-94f0-54c6-9d13-cb52a6e1164e"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="74d5b19b-6dd9-5659-a710-6d905aca3fdc"/>
+            <column name="code" value="34231"/>
+            <column name="code_secondaire" value="34231"/>
+            <column name="nom" value="CBAO TIVAOUANE"/>
+            <column name="agency_group" value="THIES"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="3ad6e8e2-94f0-54c6-9d13-cb52a6e1164e"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="4158f443-e126-5c4c-844d-13e7ea0294ec"/>
+            <column name="code" value="07279"/>
+            <column name="code_secondaire" value="07279"/>
+            <column name="nom" value="CBAO KEBEMER"/>
+            <column name="agency_group" value="LOUGA"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="7d2a3fba-cc49-5042-8f9b-fc845cce9043"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="11c2e392-0733-53c3-86b7-9aff42f69a7d"/>
+            <column name="code" value="07278"/>
+            <column name="code_secondaire" value="07278"/>
+            <column name="nom" value="CBAO LOUGA"/>
+            <column name="agency_group" value="LOUGA"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="7d2a3fba-cc49-5042-8f9b-fc845cce9043"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="e3f0efb5-c84c-55d6-9fdf-74af6a5bf7da"/>
+            <column name="code" value="13222"/>
+            <column name="code_secondaire" value="13222"/>
+            <column name="nom" value="CBAO DIAWARA"/>
+            <column name="agency_group" value="TAMBA"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="921328dd-f64b-5190-8496-d65345df8ba3"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="5a165d9d-5167-5032-b002-af5798132aef"/>
+            <column name="code" value="32233"/>
+            <column name="code_secondaire" value="32233"/>
+            <column name="nom" value="CBAO BAKEL"/>
+            <column name="agency_group" value="TAMBA"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="921328dd-f64b-5190-8496-d65345df8ba3"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="6b5378d8-28a5-581a-9475-55382a7ecd2e"/>
+            <column name="code" value="42230"/>
+            <column name="code_secondaire" value="42230"/>
+            <column name="nom" value="CBAO KIDIRA"/>
+            <column name="agency_group" value="TAMBA"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="921328dd-f64b-5190-8496-d65345df8ba3"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="210f1a77-0b97-58ee-8190-27dcc933f26c"/>
+            <column name="code" value="13223"/>
+            <column name="code_secondaire" value="13223"/>
+            <column name="nom" value="CBAO THILOGNE"/>
+            <column name="agency_group" value="OUROSSOGUI"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="015ac9a3-b968-5fa2-b7ed-3a2b32644745"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="50f9177e-3b59-587f-b821-b62411140308"/>
+            <column name="code" value="08276"/>
+            <column name="code_secondaire" value="08276"/>
+            <column name="nom" value="CBAO OUROSSOGUI"/>
+            <column name="agency_group" value="OUROSSOGUI"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="015ac9a3-b968-5fa2-b7ed-3a2b32644745"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="5d0747f4-5dcc-54a2-8486-589be5d395c1"/>
+            <column name="code" value="13221"/>
+            <column name="code_secondaire" value="13221"/>
+            <column name="nom" value="CBAO WAOUNDE"/>
+            <column name="agency_group" value="MATAM"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="869f355f-7160-5f3c-8588-e3eeb5d96a99"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="895fdb51-bd32-5648-a3ec-52ab5f29c3ce"/>
+            <column name="code" value="08274"/>
+            <column name="code_secondaire" value="08274"/>
+            <column name="nom" value="CBAO SAINT LOUIS"/>
+            <column name="agency_group" value="SAINT LOUS"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="31abea46-4f3b-53c6-a398-92ae3e7290be"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="6f65667e-48fa-5b04-88bc-a9a74c2f8b98"/>
+            <column name="code" value="08264"/>
+            <column name="code_secondaire" value="08264"/>
+            <column name="nom" value="CBAO SAINT LOUIS UGB"/>
+            <column name="agency_group" value="SAINT LOUS"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="31abea46-4f3b-53c6-a398-92ae3e7290be"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="04b2b4ae-7d63-5222-8c19-9865e477cf66"/>
+            <column name="code" value="10218"/>
+            <column name="code_secondaire" value="10218"/>
+            <column name="nom" value="CBAO RICHARD TOLL"/>
+            <column name="agency_group" value="SAINT LOUS"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="31abea46-4f3b-53c6-a398-92ae3e7290be"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="c15a152b-90a6-52d3-94df-dfe7f4984d40"/>
+            <column name="code" value="08225"/>
+            <column name="code_secondaire" value="08225"/>
+            <column name="nom" value="CBAO NDIOUM"/>
+            <column name="agency_group" value="SAINT LOUS"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="31abea46-4f3b-53c6-a398-92ae3e7290be"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="4b6ef662-2e8c-55b9-b9a0-6f599feff6de"/>
+            <column name="code" value="13220"/>
+            <column name="code_secondaire" value="13220"/>
+            <column name="nom" value="CBAO GALOYA"/>
+            <column name="agency_group" value="SAINT LOUS"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="31abea46-4f3b-53c6-a398-92ae3e7290be"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="7a81c3fd-1e69-5ebb-878e-cba8e7013b9d"/>
+            <column name="code" value="02234"/>
+            <column name="code_secondaire" value="02234"/>
+            <column name="nom" value="CBAO KAOLACK MEDINA BAYE"/>
+            <column name="agency_group" value="KAOLACK"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="ae950616-771f-514f-9e57-819f17cd3a20"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="6570f097-a594-5fc3-858c-1448260ba0bd"/>
+            <column name="code" value="17236"/>
+            <column name="code_secondaire" value="17236"/>
+            <column name="nom" value="CBAO TOUBA GOUYE MBINDE"/>
+            <column name="agency_group" value="DIOURBEL"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="60d3b1c3-dc56-5b67-91d5-c4463087b4d8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="e662fca2-49c9-5da0-b94f-f9ce7b5ec886"/>
+            <column name="code" value="17246"/>
+            <column name="code_secondaire" value="17246"/>
+            <column name="nom" value="CBAO TOUBA TALLY NDIOUGA"/>
+            <column name="agency_group" value="DIOURBEL"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="60d3b1c3-dc56-5b67-91d5-c4463087b4d8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="378ea14c-9c3c-59d0-9a35-fcb829125be2"/>
+            <column name="code" value="08274"/>
+            <column name="code_secondaire" value="08274B"/>
+            <column name="nom" value="CBAO SAINT LOUIS SORT"/>
+            <column name="agency_group" value="SAINT LOUS"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="31abea46-4f3b-53c6-a398-92ae3e7290be"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="de98eae0-9cb3-577a-a821-71ca76496129"/>
+            <column name="code" value="08275"/>
+            <column name="code_secondaire" value="08275"/>
+            <column name="nom" value="CBAO MPAL"/>
+            <column name="agency_group" value="SAINT LOUS"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="31abea46-4f3b-53c6-a398-92ae3e7290be"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="88a6221b-3bc2-5998-9497-5544d9da006c"/>
+            <column name="code" value="01240"/>
+            <column name="code_secondaire" value="01240"/>
+            <column name="nom" value="ESPACE CBAO PREMIERE"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="a9aa362b-12cc-50fb-9f19-1c3e165de5d6"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="8b210660-7f94-500b-bff7-780b22bb7516"/>
+            <column name="code" value="01212"/>
+            <column name="code_secondaire" value="01212"/>
+            <column name="nom" value="CBAO CLAIR DE LUNE"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="fc58abdd-f15e-5205-9eb1-6a464d600996"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="fd28bf0d-2e2c-5fda-9bdf-2ae771ea85c4"/>
+            <column name="code" value="01308"/>
+            <column name="code_secondaire" value="01308"/>
+            <column name="nom" value="CBAO MALICK SY"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="e9cc1fbf-0f77-5720-bf81-c194ec3bf2fb"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="b56842eb-1671-5d1d-b52d-f44b6faa88ca"/>
+            <column name="code" value="01201"/>
+            <column name="code_secondaire" value="1201A"/>
+            <column name="nom" value="CENTRE D&#x27;AFFAIRE SIEGE"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="ab60a44a-ddd6-5fe0-a4f0-bc5b514e9dc8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="9f85a9e9-ad5b-5ee0-9d73-9fa843d216fc"/>
+            <column name="code" value="01302"/>
+            <column name="code_secondaire" value="01302"/>
+            <column name="nom" value="CBAO LEOPOLD SEDAR SENGHOR"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="ab60a44a-ddd6-5fe0-a4f0-bc5b514e9dc8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="929a01cf-d827-5063-9174-6b1e7b4f076a"/>
+            <column name="code" value="01243"/>
+            <column name="code_secondaire" value="01243"/>
+            <column name="nom" value="CBAO GOREE JOSEPH NDIAYE"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="ab60a44a-ddd6-5fe0-a4f0-bc5b514e9dc8"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+        <insert tableName="agence">
+            <column name="id" value="884c4ede-6ad7-59ac-9f16-8db1d0aa22ea"/>
+            <column name="code" value="01202"/>
+            <column name="code_secondaire" value="01202"/>
+            <column name="nom" value="CENTRE D&#x27;AFFAIRE ZI 1"/>
+            <column name="agency_group" value="DAKAR"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="zone_id" value="648c45e8-a99d-52fa-a5a8-f9b56dc04145"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" value="system"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
