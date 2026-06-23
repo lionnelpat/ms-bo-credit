@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <changeSet id="006-create-convention" author="system">
+        <createTable tableName="convention">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <!-- Employeur (source : core banking) -->
+            <column name="indice_client" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="raison_sociale" type="VARCHAR(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="secteur_activite" type="VARCHAR(150)"/>
+            <column name="type_employeur" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Crédit concerné -->
+            <column name="credit_config_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Conditions financières -->
+            <column name="taux_ht" type="DECIMAL(6,3)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="apport" type="DECIMAL(5,2)"/>
+            <column name="financement" type="DECIMAL(15,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="frais_dossier" type="DECIMAL(15,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="quotite" type="DECIMAL(5,2)" defaultValueNumeric="33.33">
+                <constraints nullable="false"/>
+            </column>
+            <column name="duree_min" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="duree_max" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Validité -->
+            <column name="date_debut_validite" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_fin_validite" type="DATE"/>
+            <column name="observations" type="VARCHAR(1000)"/>
+
+            <column name="statut" type="VARCHAR(30)" defaultValue="EN_ATTENTE_VALIDATION">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Audit -->
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="updated_by" type="VARCHAR(100)"/>
+            <column name="deleted_at" type="TIMESTAMP"/>
+            <column name="deleted_by" type="VARCHAR(100)"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="convention" baseColumnNames="credit_config_id"
+                referencedTableName="credit_config" referencedColumnNames="id"
+                constraintName="fk_convention_credit_config"/>
+
+        <createIndex indexName="idx_conv_indice" tableName="convention">
+            <column name="indice_client"/>
+        </createIndex>
+        <createIndex indexName="idx_conv_statut" tableName="convention">
+            <column name="statut"/>
+        </createIndex>
+        <createIndex indexName="idx_conv_credit_config" tableName="convention">
+            <column name="credit_config_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>
