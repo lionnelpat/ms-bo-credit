@@ -7,6 +7,10 @@ import org.springframework.context.annotation.Configuration;
  * Active la liaison des propriétés de configuration externalisées (Consul KV).
  */
 @Configuration
-@EnableConfigurationProperties(AmplitudeProperties.class)
+@EnableConfigurationProperties({
+        AmplitudeProperties.class,
+        NotificationProperties.class,
+        SimulateurProperties.class
+})
 public class AppConfig {
 }

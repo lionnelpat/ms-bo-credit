@@ -24,4 +24,7 @@ public class AmplitudeProperties {
 
     /** Chemin de l'endpoint listant les crédits. */
     private String creditsPath = "/api/v1/credits";
+
+    /** Chemin de l'endpoint de vérification d'un indice client ({indice} sera substitué). */
+    private String clientsPath = "/api/v1/clients/{indice}";
 }

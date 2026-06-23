@@ -10,5 +10,9 @@
     <include file="db/changelog/changes/003-alter-ref-type-credit-nullable.xml"/>
     <include file="db/changelog/changes/004-create-credit.xml"/>
     <include file="db/changelog/changes/005-create-credit-config.xml"/>
+    <include file="db/changelog/changes/006-create-convention.xml"/>
+    <include file="db/changelog/changes/007-create-notification.xml"/>
+    <include file="db/changelog/changes/008-create-zone-agence.xml"/>
+    <include file="db/changelog/changes/009-seed-zones-agences.xml"/>
 
 </databaseChangeLog>

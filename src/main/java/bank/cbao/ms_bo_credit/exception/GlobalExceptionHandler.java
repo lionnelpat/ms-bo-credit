@@ -8,6 +8,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -22,15 +23,21 @@ public class GlobalExceptionHandler {
                 .body(ApiResponse.error(ex.getMessage()));
     }
 
-    @ExceptionHandler(CodeDejaExistantException.class)
-    public ResponseEntity<ApiResponse<Void>> handleConflict(CodeDejaExistantException ex) {
+    @ExceptionHandler({CodeDejaExistantException.class, ConventionDejaExistanteException.class})
+    public ResponseEntity<ApiResponse<Void>> handleConflict(RuntimeException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(ApiResponse.error(ex.getMessage()));
     }
 
-    @ExceptionHandler(AmplitudeIndisponibleException.class)
-    public ResponseEntity<ApiResponse<Void>> handleAmplitudeIndisponible(AmplitudeIndisponibleException ex) {
-        log.error("Core banking Amplitude indisponible : {}", ex.getMessage());
+    @ExceptionHandler(IndiceClientIntrouvableException.class)
+    public ResponseEntity<ApiResponse<Void>> handleIndiceIntrouvable(IndiceClientIntrouvableException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(ApiResponse.error(ex.getMessage()));
+    }
+
+    @ExceptionHandler({AmplitudeIndisponibleException.class, SimulateurIndisponibleException.class})
+    public ResponseEntity<ApiResponse<Void>> handleServiceIndisponible(RuntimeException ex) {
+        log.error("Service amont indisponible : {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.BAD_GATEWAY)
                 .body(ApiResponse.error(ex.getMessage()));
     }
@@ -52,6 +59,13 @@ public class GlobalExceptionHandler {
         log.warn("Requête invalide : {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(ApiResponse.error(ex.getMessage()));
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ApiResponse<Void>> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
+        String message = "Valeur invalide pour le paramètre '%s' : %s".formatted(ex.getName(), ex.getValue());
+        log.warn(message);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.error(message));
     }
 
     @ExceptionHandler(Exception.class)
