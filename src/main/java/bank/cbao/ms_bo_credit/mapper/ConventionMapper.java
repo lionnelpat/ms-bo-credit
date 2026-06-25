@@ -103,6 +103,7 @@ public class ConventionMapper {
                 c.getRaisonSociale(),
                 c.getTypeEmployeur(),
                 cc != null ? cc.getCredit().getCode() : null,
+                cc != null ? cc.getCredit().getLibelle() : null,
                 c.getStatut(),
                 c.getDateDebutValidite(),
                 c.getDateFinValidite()

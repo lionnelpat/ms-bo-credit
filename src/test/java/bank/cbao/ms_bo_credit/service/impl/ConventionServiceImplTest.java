@@ -11,7 +11,6 @@ import bank.cbao.ms_bo_credit.dto.request.ConventionRequestDTO;
 import bank.cbao.ms_bo_credit.dto.request.ConventionUpdateRequestDTO;
 import bank.cbao.ms_bo_credit.dto.response.ClientVerificationDTO;
 import bank.cbao.ms_bo_credit.dto.response.ConventionResponseDTO;
-import bank.cbao.ms_bo_credit.exception.ConventionDejaExistanteException;
 import bank.cbao.ms_bo_credit.exception.IndiceClientIntrouvableException;
 import bank.cbao.ms_bo_credit.exception.ResourceNotFoundException;
 import bank.cbao.ms_bo_credit.mapper.ConventionMapper;
@@ -73,7 +72,7 @@ class ConventionServiceImplTest {
     private ConventionRequestDTO request(BigDecimal tauxHt, int dureeMin, int dureeMax, LocalDate debut, LocalDate fin) {
         return new ConventionRequestDTO("EMP001", TypeEmployeur.PRIVE, creditConfigId,
                 dureeMin, dureeMax, tauxHt, null, new BigDecimal("5000000"),
-                new BigDecimal("50000"), new BigDecimal("33.33"), debut, fin, null);
+                new BigDecimal("1.5"), new BigDecimal("33.33"), debut, fin, null);
     }
 
     @Test
@@ -101,7 +100,6 @@ class ConventionServiceImplTest {
     void creer_succes() {
         ConventionRequestDTO dto = request(new BigDecimal("6.0"), 12, 60, LocalDate.now().plusDays(1), null);
         when(amplitudeClient.verifierIndiceClient("EMP001")).thenReturn(Optional.of(client));
-        when(conventionRepository.existsByIndiceClientAndStatutIn(eq("EMP001"), any())).thenReturn(false);
         when(creditConfigRepository.findById(creditConfigId)).thenReturn(Optional.of(creditConfig));
         when(conventionMapper.toEntity(dto, client, creditConfig)).thenReturn(convention);
         when(conventionRepository.save(convention)).thenReturn(convention);
@@ -122,7 +120,6 @@ class ConventionServiceImplTest {
     void creer_avertissementTaux() {
         ConventionRequestDTO dto = request(new BigDecimal("9.5"), 12, 60, LocalDate.now().plusDays(1), null);
         when(amplitudeClient.verifierIndiceClient("EMP001")).thenReturn(Optional.of(client));
-        when(conventionRepository.existsByIndiceClientAndStatutIn(eq("EMP001"), any())).thenReturn(false);
         when(creditConfigRepository.findById(creditConfigId)).thenReturn(Optional.of(creditConfig));
         when(conventionMapper.toEntity(dto, client, creditConfig)).thenReturn(convention);
         when(conventionRepository.save(convention)).thenReturn(convention);
@@ -149,15 +146,20 @@ class ConventionServiceImplTest {
     }
 
     @Test
-    @DisplayName("creerEtSoumettre — convention déjà existante → 409 (RG6)")
-    void creer_conventionExistante() {
+    @DisplayName("creerEtSoumettre — plusieurs conventions possibles pour le même indice client")
+    void creer_pluraliteAutorisee() {
         ConventionRequestDTO dto = request(new BigDecimal("6.0"), 12, 60, LocalDate.now().plusDays(1), null);
         when(amplitudeClient.verifierIndiceClient("EMP001")).thenReturn(Optional.of(client));
-        when(conventionRepository.existsByIndiceClientAndStatutIn(eq("EMP001"), any())).thenReturn(true);
+        when(creditConfigRepository.findById(creditConfigId)).thenReturn(Optional.of(creditConfig));
+        when(conventionMapper.toEntity(dto, client, creditConfig)).thenReturn(convention);
+        when(conventionRepository.save(convention)).thenReturn(convention);
+        when(conventionMapper.toDto(eq(convention), anyBoolean(), any()))
+                .thenReturn(mock(ConventionResponseDTO.class));
 
-        assertThatThrownBy(() -> service.creerEtSoumettre(dto))
-                .isInstanceOf(ConventionDejaExistanteException.class);
-        verify(conventionRepository, never()).save(any());
+        // Aucune vérification d'unicité par indice : la création réussit
+        service.creerEtSoumettre(dto);
+
+        verify(conventionRepository).save(convention);
     }
 
     @Test
@@ -165,7 +167,6 @@ class ConventionServiceImplTest {
     void creer_creditConfigIntrouvable() {
         ConventionRequestDTO dto = request(new BigDecimal("6.0"), 12, 60, LocalDate.now().plusDays(1), null);
         when(amplitudeClient.verifierIndiceClient("EMP001")).thenReturn(Optional.of(client));
-        when(conventionRepository.existsByIndiceClientAndStatutIn(eq("EMP001"), any())).thenReturn(false);
         when(creditConfigRepository.findById(creditConfigId)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> service.creerEtSoumettre(dto))
@@ -178,7 +179,6 @@ class ConventionServiceImplTest {
     void creer_dureeMaxDepasse() {
         ConventionRequestDTO dto = request(new BigDecimal("6.0"), 12, 96, LocalDate.now().plusDays(1), null);
         when(amplitudeClient.verifierIndiceClient("EMP001")).thenReturn(Optional.of(client));
-        when(conventionRepository.existsByIndiceClientAndStatutIn(eq("EMP001"), any())).thenReturn(false);
         when(creditConfigRepository.findById(creditConfigId)).thenReturn(Optional.of(creditConfig));
 
         assertThatThrownBy(() -> service.creerEtSoumettre(dto))
@@ -191,7 +191,6 @@ class ConventionServiceImplTest {
     void creer_dureeMinInsuffisante() {
         ConventionRequestDTO dto = request(new BigDecimal("6.0"), 3, 60, LocalDate.now().plusDays(1), null);
         when(amplitudeClient.verifierIndiceClient("EMP001")).thenReturn(Optional.of(client));
-        when(conventionRepository.existsByIndiceClientAndStatutIn(eq("EMP001"), any())).thenReturn(false);
         when(creditConfigRepository.findById(creditConfigId)).thenReturn(Optional.of(creditConfig));
 
         assertThatThrownBy(() -> service.creerEtSoumettre(dto))
@@ -204,7 +203,6 @@ class ConventionServiceImplTest {
     void creer_dateDebutPassee() {
         ConventionRequestDTO dto = request(new BigDecimal("6.0"), 12, 60, LocalDate.now().minusDays(1), null);
         when(amplitudeClient.verifierIndiceClient("EMP001")).thenReturn(Optional.of(client));
-        when(conventionRepository.existsByIndiceClientAndStatutIn(eq("EMP001"), any())).thenReturn(false);
         when(creditConfigRepository.findById(creditConfigId)).thenReturn(Optional.of(creditConfig));
 
         assertThatThrownBy(() -> service.creerEtSoumettre(dto))
@@ -218,7 +216,6 @@ class ConventionServiceImplTest {
         LocalDate debut = LocalDate.now().plusDays(5);
         ConventionRequestDTO dto = request(new BigDecimal("6.0"), 12, 60, debut, debut.minusDays(1));
         when(amplitudeClient.verifierIndiceClient("EMP001")).thenReturn(Optional.of(client));
-        when(conventionRepository.existsByIndiceClientAndStatutIn(eq("EMP001"), any())).thenReturn(false);
         when(creditConfigRepository.findById(creditConfigId)).thenReturn(Optional.of(creditConfig));
 
         assertThatThrownBy(() -> service.creerEtSoumettre(dto))
@@ -229,7 +226,7 @@ class ConventionServiceImplTest {
     private ConventionUpdateRequestDTO updateRequest(int dureeMin, int dureeMax) {
         return new ConventionUpdateRequestDTO(TypeEmployeur.PUBLIC, creditConfigId,
                 dureeMin, dureeMax, new BigDecimal("7.0"), null, new BigDecimal("6000000"),
-                new BigDecimal("60000"), new BigDecimal("40.0"), LocalDate.now().plusDays(2), null, "maj");
+                new BigDecimal("2.0"), new BigDecimal("40.0"), LocalDate.now().plusDays(2), null, "maj");
     }
 
     @Test

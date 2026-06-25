@@ -46,6 +46,7 @@ public record ConventionRequestDTO(
 
         @NotNull(message = "Les frais de dossier sont obligatoires")
         @DecimalMin(value = "0.0", message = "Les frais de dossier ne peuvent être négatifs")
+        @DecimalMax(value = "100.0", message = "Les frais de dossier (%) ne peuvent excéder 100")
         BigDecimal fraisDossier,
 
         @DecimalMin(value = "0.0", inclusive = false, message = "La quotité doit être supérieure à 0")

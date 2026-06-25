@@ -14,5 +14,6 @@
     <include file="db/changelog/changes/007-create-notification.xml"/>
     <include file="db/changelog/changes/008-create-zone-agence.xml"/>
     <include file="db/changelog/changes/009-seed-zones-agences.xml"/>
+    <include file="db/changelog/changes/010-convention-frais-dossier-pourcentage.xml"/>
 
 </databaseChangeLog>

@@ -23,8 +23,8 @@ public class GlobalExceptionHandler {
                 .body(ApiResponse.error(ex.getMessage()));
     }
 
-    @ExceptionHandler({CodeDejaExistantException.class, ConventionDejaExistanteException.class})
-    public ResponseEntity<ApiResponse<Void>> handleConflict(RuntimeException ex) {
+    @ExceptionHandler(CodeDejaExistantException.class)
+    public ResponseEntity<ApiResponse<Void>> handleConflict(CodeDejaExistantException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(ApiResponse.error(ex.getMessage()));
     }

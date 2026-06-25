@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <!--
+        Les frais de dossier deviennent un pourcentage (0-100) au lieu d'un montant.
+        Les conventions de test existantes portaient des montants incompatibles avec
+        DECIMAL(5,2) : on les purge avant de réduire le type de colonne.
+    -->
+    <changeSet id="010-convention-frais-dossier-pourcentage" author="system">
+        <delete tableName="convention"/>
+        <modifyDataType tableName="convention" columnName="frais_dossier" newDataType="DECIMAL(5,2)"/>
+        <addNotNullConstraint tableName="convention" columnName="frais_dossier" columnDataType="DECIMAL(5,2)"/>
+    </changeSet>
+
+</databaseChangeLog>

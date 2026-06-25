@@ -11,7 +11,6 @@ import bank.cbao.ms_bo_credit.dto.request.ConventionUpdateRequestDTO;
 import bank.cbao.ms_bo_credit.dto.response.ClientVerificationDTO;
 import bank.cbao.ms_bo_credit.dto.response.ConventionResponseDTO;
 import bank.cbao.ms_bo_credit.dto.response.ConventionSummaryDTO;
-import bank.cbao.ms_bo_credit.exception.ConventionDejaExistanteException;
 import bank.cbao.ms_bo_credit.exception.IndiceClientIntrouvableException;
 import bank.cbao.ms_bo_credit.exception.ResourceNotFoundException;
 import bank.cbao.ms_bo_credit.mapper.ConventionMapper;
@@ -32,7 +31,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Set;
 import java.util.UUID;
 
 @Slf4j
@@ -40,12 +38,6 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class ConventionServiceImpl implements ConventionService {
-
-    /** Statuts considérés comme "non terminaux" pour le blocage RG6. */
-    private static final Set<StatutConvention> STATUTS_BLOQUANTS = Set.of(
-            StatutConvention.EN_ATTENTE_VALIDATION,
-            StatutConvention.ACTIVE,
-            StatutConvention.SUSPENDUE);
 
     private final ConventionRepository conventionRepository;
     private final CreditConfigRepository creditConfigRepository;
@@ -70,12 +62,7 @@ public class ConventionServiceImpl implements ConventionService {
         AmplitudeClientDTO client = amplitudeClient.verifierIndiceClient(indice)
                 .orElseThrow(() -> new IndiceClientIntrouvableException("Indice client introuvable"));
 
-        // RG6 — une convention non terminale existe déjà pour cet employeur
-        if (conventionRepository.existsByIndiceClientAndStatutIn(indice, STATUTS_BLOQUANTS)) {
-            throw new ConventionDejaExistanteException(
-                    "Une convention active existe déjà pour cet employeur. "
-                            + "Veuillez la modifier plutôt que d'en créer une nouvelle.");
-        }
+        // Plusieurs conventions peuvent coexister pour un même employeur (même indice client).
 
         // Crédit configuré concerné
         CreditConfig creditConfig = creditConfigRepository.findById(dto.creditConfigId())

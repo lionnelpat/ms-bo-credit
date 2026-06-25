@@ -79,8 +79,8 @@ public class Convention extends AuditEntity {
     @Column(name = "financement", nullable = false, precision = 15, scale = 2)
     private BigDecimal financement;
 
-    /** Frais de dossier (en valeur). */
-    @Column(name = "frais_dossier", nullable = false, precision = 15, scale = 2)
+    /** Frais de dossier en pourcentage. */
+    @Column(name = "frais_dossier", nullable = false, precision = 5, scale = 2)
     private BigDecimal fraisDossier;
 
     /** Quotité applicable en pourcentage (valeur saisie, défaut 33.33). */

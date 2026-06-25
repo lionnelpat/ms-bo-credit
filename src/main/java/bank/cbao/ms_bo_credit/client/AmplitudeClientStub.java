@@ -21,21 +21,24 @@ import java.util.Optional;
 public class AmplitudeClientStub implements AmplitudeClient {
 
     private static final List<AmplitudeCreditDTO> CREDITS_TEST = List.of(
-            new AmplitudeCreditDTO("CRED_CONSO", "Crédit Consommation"),
-            new AmplitudeCreditDTO("CRED_IMMO", "Crédit Immobilier"),
-            new AmplitudeCreditDTO("CRED_AUTO", "Crédit Automobile"),
-            new AmplitudeCreditDTO("CRED_TRESO", "Crédit Trésorerie"),
-            new AmplitudeCreditDTO("CRED_SCOLAIRE", "Crédit Scolaire"),
-            new AmplitudeCreditDTO("CRED_EQUIP", "Crédit Équipement")
+            new AmplitudeCreditDTO("407", "Crédit Conso - court terme"),
+            new AmplitudeCreditDTO("417", "Crédit Conso - moyen terme"),
+            new AmplitudeCreditDTO("419", "Crédit Auto - court terme"),
+            new AmplitudeCreditDTO("409", "Crédit Auto - moyen terme"),
+            new AmplitudeCreditDTO("215", "Crédit Spécial"),
+            new AmplitudeCreditDTO("516", "Crédit Am Sa Keur - moyen terme"),
+            new AmplitudeCreditDTO("526", "Crédit Am Sa Keur - long terme"),
+            new AmplitudeCreditDTO("443", "Crédit Acquisition Clé en Main - moyen terme"),
+            new AmplitudeCreditDTO("423", "Crédit Acquisition Clé en Main - long terme")
     );
 
     /** Indices clients (employeurs) de test : indice → (raison sociale, secteur). */
     private static final Map<String, AmplitudeClientDTO> CLIENTS_TEST = Map.of(
-            "EMP001", new AmplitudeClientDTO("EMP001", "SONATEL SA", "Télécommunications"),
-            "EMP002", new AmplitudeClientDTO("EMP002", "CBAO GROUPE ATTIJARIWAFA BANK", "Banque"),
-            "EMP003", new AmplitudeClientDTO("EMP003", "SENELEC", "Énergie"),
-            "EMP004", new AmplitudeClientDTO("EMP004", "ETAT DU SENEGAL", "Administration publique"),
-            "EMP005", new AmplitudeClientDTO("EMP005", "GROUPE SUNU", "Assurance")
+            "0006829", new AmplitudeClientDTO("0006829", "LA SENEGALAISE DE L'AUTOMOBILE", "Automobile"),
+            "0158428", new AmplitudeClientDTO("0158428", "MTOA (Imperial Tabacco)", "Tabac"),
+            "0004509", new AmplitudeClientDTO("0004509", "SONATEL SA", "Télécoms"),
+            "1037564", new AmplitudeClientDTO("1037564", "FREE (TIGO)", "Télécoms"),
+            "0160635", new AmplitudeClientDTO("0160635", "VIVO ENERGY (SHELL)", "Énergie")
     );
 
     @Override

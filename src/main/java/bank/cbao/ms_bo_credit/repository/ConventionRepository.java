@@ -9,13 +9,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import java.util.Collection;
 import java.util.UUID;
 
 public interface ConventionRepository extends JpaRepository<Convention, UUID> {
-
-    /** RG6 : vérifie l'existence d'une convention non terminale pour cet indice. */
-    boolean existsByIndiceClientAndStatutIn(String indiceClient, Collection<StatutConvention> statuts);
 
     /** Liste paginée + recherche (indice/raison sociale) + filtres (statut, type employeur). */
     @Query("""

@@ -15,6 +15,7 @@ public record ConventionSummaryDTO(
         String raisonSociale,
         TypeEmployeur typeEmployeur,
         String creditCode,
+        String creditLibelle,
         StatutConvention statut,
         LocalDate dateDebutValidite,
         LocalDate dateFinValidite
